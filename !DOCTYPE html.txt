@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.E.O. - Backrooms Exploring Organization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #ffffe6;
+            color: #2a2a0f;
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Yellow backrooms atmosphere */
+        .backrooms-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, #ffffe6 0%, #ffffcc 50%, #ffffe6 100%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(0,0,0,0.02) 20px,
+                    rgba(0,0,0,0.02) 22px
+                );
+            z-index: -2;
+        }
+
+        /* Flickering fluorescent effect */
+        @keyframes fluorescent {
+            0%, 100% { filter: brightness(1) contrast(1.1); }
+            2% { filter: brightness(1.1) contrast(1.2); }
+            4% { filter: brightness(0.9) contrast(1); }
+            6% { filter: brightness(1.05) contrast(1.15); }
+            8% { filter: brightness(1) contrast(1.1); }
+        }
+
+        .fluorescent {
+            animation: fluorescent 8s infinite;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ffffcc, #ffffe6);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid #cccc99;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .org-logo {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #1a1a0a;
+            text-shadow: 2px 2px 0px #cccc99, -1px -1px 0px #e6e6b3;
+            margin-bottom: 0.5rem;
+            letter-spacing: 4px;
+        }
+
+        .org-full-name {
+            font-size: 1.8rem;
+            color: #333300;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .org-tagline {
+            font-size: 1rem;
+            color: #666633;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffcc;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #cccc99;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: #333300;
+            text-decoration: none;
+            margin: 0 2rem;
+            padding: 1rem 1.5rem;
+            border: 2px solid #cccc99;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            background: #ffffe6;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: #e6e6b3;
+            border-color: #999966;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Organization header section */
+        .org-header {
+            background: #ffffcc;
+            border: 3px solid #cccc99;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .org-header h2 {
+            color: #1a1a0a;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #cccc99;
+            padding-bottom: 0.5rem;
+        }
+
+        .org-description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #333300;
+            line-height: 1.8;
+        }
+
+        /* Main sections grid */
+        .main-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .section-card {
+            background: #ffffcc;
+            border: 3px solid #cccc99;
+            border-radius: 10px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+            border-color: #999966;
+        }
+
+        .section-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #666633;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1a1a0a;
+            text-align: center;
+            border-bottom: 2px solid #cccc99;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-description {
+            margin-bottom: 2rem;
+            color: #333300;
+            line-height: 1.8;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .section-status {
+            font-size: 0.95rem;
+            color: #666633;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            padding: 0.5rem;
+            background: #e6e6b3;
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #cccc99;
+            color: #1a1a0a;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border: 2px solid #999966;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            align-self: center;
+        }
+
+        .btn:hover {
+            background: #b3b366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn.coming-soon {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #e6e6b3;
+        }
+
+        .btn.coming-soon:hover {
+            transform: none;
+            box-shadow: none;
+            background: #e6e6b3;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffcc;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 3px solid #cccc99;
+            margin-top: 4rem;
+            box-shadow: 0 -4px 8px rgba(0,0,0,0.1);
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #333300;
+        }
+
+        /* Subtle carpet texture */
+        .carpet-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 1px,
+                    rgba(0,0,0,0.1) 1px,
+                    rgba(0,0,0,0.1) 2px
+                );
+            z-index: -1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .org-logo {
+                font-size: 2.8rem;
+            }
+            
+            .org-full-name {
+                font-size: 1.4rem;
+            }
+            
+            nav a {
+                display: block;
+                margin: 0.5rem auto;
+                max-width: 200px;
+            }
+            
+            main {
+                padding: 2rem 1rem;
+            }
+            
+            .main-sections {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-card {
+                min-height: 250px;
+            }
+        }
+
+        /* Warning notice */
+        .warning-notice {
+            background: #ffcc99;
+            border: 2px solid #cc9966;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+            color: #663300;
+        }
+
+        .warning-notice strong {
+            color: #4d2200;
+        }
+    </style>
+</head>
+<body>
+    <div class="backrooms-bg fluorescent"></div>
+    <div class="carpet-texture"></div>
+    
+    <header>
+        <h1 class="org-logo">B.E.O.</h1>
+        <h2 class="org-full-name">BACKROOMS EXPLORING ORGANIZATION</h2>
+        <p class="org-tagline">Independent Research • Accurate Documentation • Original Archives</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#levels">Level Database</a>
+        <a href="#entities">Entity Catalog</a>
+        <a href="#about">About B.E.O.</a>
+    </nav>
+
+    <main>
+        <section class="org-header">
+            <h2>Welcome to B.E.O.</h2>
+            <p class="org-description">
+                The Backrooms Exploring Organization maintains its own independent database 
+                of Backrooms levels and entities. We conduct original research and create 
+                our own documentation - no copy-pasting, no misinformation. 
+                Just accurate, first-hand exploration data.
+            </p>
+            
+            <div class="warning-notice">
+                <strong>Notice:</strong> B.E.O. is currently in development phase. 
+                Our research team is working to populate the database with original, verified content.
+            </div>
+        </section>
+
+        <div class="main-sections">
+            <div class="section-card">
+                <div class="section-icon">📋</div>
+                <h3 class="section-title">Level Database</h3>
+                <p class="section-description">
+                    Comprehensive documentation of Backrooms levels based on our independent 
+                    exploration and research. Each level entry includes detailed environmental 
+                    descriptions, safety classifications, and navigation guidance.
+                </p>
+                <p class="section-status">
+                    🚧 Database framework complete - awaiting level documentation
+                </p>
+                <a href="#" class="btn coming-soon">Coming Soon</a>
+            </div>
+
+            <div class="section-card">
+                <div class="section-icon">👾</div>
+                <h3 class="section-title">Entity Catalog</h3>
+                <p class="section-description">
+                    Detailed behavioral analysis and encounter protocols for Backrooms entities. 
+                    Our catalog focuses on practical survival information and accurate threat 
+                    assessments based on documented encounters.
+                </p>
+                <p class="section-status">
+                    🚧 Classification system established - awaiting entity profiles
+                </p>
+                <a href="#" class="btn coming-soon">Coming Soon</a>
+            </div>
+        </div>
+
+        <section class="org-header" style="margin-top: 4rem;">
+            <h2>B.E.O. Mission</h2>
+            <p class="org-description">
+                Unlike other organizations that rely on external sources, B.E.O. is committed 
+                to building our archive from the ground up through direct research and exploration. 
+                We believe in accuracy over quantity, original research over reproduction, 
+                and verified data over speculation.
+            </p>
+            <p style="color: #666633; font-style: italic; margin-top: 1rem;">
+                "When we say yellow, we mean yellow. When we say pink, we mean pink. 
+                No misinformation, no copied content - just the truth."
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>&copy; 2025 Backrooms Exploring Organization (B.E.O.)</strong></p>
+            <p>Independent • Original • Accurate</p>
+            <br>
+            <p><em>"Reality ends here, truth begins here."</em></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Subtle fluorescent flicker effect
+            const fluorescent = document.querySelector('.fluorescent');
+            setInterval(() => {
+                if (Math.random() < 0.02) {
+                    fluorescent.style.filter = 'brightness(0.95) contrast(1.05)';
+                    setTimeout(() => {
+                        fluorescent.style.filter = '';
+                    }, 50);
+                }
+            }, 100);
+
+            // Section card interactions
+            const cards = document.querySelectorAll('.section-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.borderColor = '#999966';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.borderColor = '#cccc99';
+                });
+            });
+
+            // Coming soon button clicks
+            const comingSoonBtns = document.querySelectorAll('.btn.coming-soon');
+            comingSoonBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Could add a "coming soon" modal or notification here later
+                });
+            });
+
+            // Navigation effects
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    this.style.background = '#e6e6b3';
+                    setTimeout(() => {
+                        this.style.background = '#ffffe6';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
